@@ -156,9 +156,9 @@ function render(){
  $('#main').innerHTML=groups.length?groups.map(([c,l])=>`<section class="sec" id="c${D.cats.indexOf(c)}"><h2>${esc(c)}<small>${l.length} 則</small></h2><div class="grid">${l.map(x=>`
   <article class="card" id="m${x.id}">
    <div class="body">
-    <span class="lab tag-m">迷思</span>
+    <span class="lab tag-m">${quiz?'說法':'迷思'}</span>
     <p class="myth">${esc(x.myth)}</p>
-    <button class="reveal" data-r="${x.id}">你覺得對嗎？點我看正解</button>
+    <button class="reveal" data-r="${x.id}">你覺得對嗎？點我揭曉</button>
     <p class="fact"><span class="lab">正確觀念</span>${esc(x.truth)}</p>
    </div>
    <div class="vids">${x.v.map((v,j)=>vidHTML(x,v,j)).join('')}</div>
