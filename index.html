@@ -74,6 +74,7 @@ main{padding:22px 0 60px}
 .seg b{font:italic 600 16px Fraunces,serif}
 .vid>span:last-child>span{display:block}.seg{display:flex!important}
 .say{font-size:14px;color:var(--ink);margin-top:4px;line-height:1.5}
+.pend{padding-bottom:30px}.pend details{background:var(--card);border-radius:4px;padding:14px 18px;box-shadow:0 1px 0 var(--line)}.pend summary{cursor:pointer;font:700 20px "LXGW WenKai TC",serif;min-height:44px;display:flex;align-items:center}.pend ul{margin:8px 0 0;padding-left:1.2em;columns:2 340px;column-gap:28px}.pend li{break-inside:avoid;margin-bottom:10px}.pend li b{display:block}.pend li span{color:var(--mute);font-size:15px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 dialog{border:0;padding:0;border-radius:6px;width:min(960px,96vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#000a}
@@ -116,6 +117,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
  <div class="chips" id="chips"></div>
 </div></div>
 <main class="wrap" id="main"></main>
+<section class="wrap pend" id="pend"></section>
 <footer class="wrap">
  <p>影片版權屬於各頻道與講者，本頁只整理連結與時間點。時間點依影片逐字稿找出，可能有幾秒誤差；影片內容是講者的專業意見，個人狀況仍請與自己的醫師、藥師討論。</p>
  <p id="upd"></p>
@@ -186,6 +188,8 @@ $('#dx').addEventListener('click',close);
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});
 $('#dlg').addEventListener('close',()=>{$('#pl').innerHTML=''});
 addEventListener('claude:export',e=>e.detail.setRows('#main',D.items.flatMap(x=>x.v.map(v=>({類別:x.cat,迷思:x.myth,正確觀念:x.truth,影片:v.t,講者:v.who,起始:mmss(v.s),重點:v.say,連結:`https://www.youtube.com/watch?v=${v.id}&t=${v.s}s`})))));
+const P=D.pending||[];
+if(P.length)$('#pend').innerHTML=`<details><summary>還在找合適影片的迷思（${P.length} 則）</summary><p class="note">這些迷思目前還沒找到專業人員說明、又能確認關鍵秒數的影片，先列出正確觀念供參考，影片會陸續補上。</p><ul>${P.map(x=>`<li><b>${esc(x.myth)}</b><span>${esc(x.truth)}</span></li>`).join('')}</ul></details>`;
 render();
 }
 </script>
