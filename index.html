@@ -119,6 +119,8 @@ dialog::backdrop{background:#27304ae0}
 .pl div{padding:20px;display:grid;gap:14px;justify-items:center;font-size:20px}
 .vs{padding:20px;display:grid;gap:12px}
 .vs .say{font-size:20px;padding:12px 16px;background:#dbe6f5}
+.vs .op3{font-size:18px;padding:8px 14px;background:#f6ead4;border-radius:14px}
+.exp .cav{font-size:.86em}
 .vz{display:flex;gap:8px;flex:none}.vz .btn{white-space:nowrap}.vz .btn:disabled{opacity:.45;cursor:default}
 #vd[data-z="0"] .vm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #vd[data-z="2"] .vbox{max-width:none}#vd[data-z="2"] .vm{grid-template-columns:1fr;justify-items:center}
@@ -246,12 +248,12 @@ addEventListener('resize',fill);document.fonts?.addEventListener?.('loadingdone'
 
 /* ---------- 影片 ---------- */
 const yt=v=>`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}&t=${v.s}s`;
-function play(x,j,full){const v=x.v[j];$('#vt').textContent=x.myth;
+function play(x,j,full,quiz){const v=x.v[j];$('#vt').textContent=quiz?x.wq.q:x.myth;
  $('#pl').innerHTML=EMBED?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?start=${v.s}${full?'':'&end='+v.e}&autoplay=1&rel=0&cc_load_policy=1&hl=zh-TW" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.t)}"></iframe>`:`<div>這個預覽環境不能內嵌 YouTube<a class="btn" href="${yt(v)}" target="_blank" rel="noopener">到 YouTube 從 ${mm(v.s)} 看到 ${mm(v.e)}</a></div>`;
  $('#vs').innerHTML=`<span class="seg">關鍵片段 ${mm(v.s)}–${mm(v.e)}（${v.e-v.s} 秒）</span><span class="who">${v.tag?`<span class="tag">${esc(v.tag)}</span> `:''}${esc(v.who)}</span>
- <p ${Z('這一段在說什麼','#dbe6f5','say')}>${M(v.say,x)}${v.cav?`<span class="cav">提醒：${M(v.cav,x)}</span>`:''}</p>
- <button class="btn s" data-re="0">重播這一段</button><button class="btn l s" data-re="1">從這裡看完整支</button>${x.v.length>1?`<button class="btn l s" data-ot="1">換另一支影片</button>`:''}<a href="${yt(v)}" target="_blank" rel="noopener">在 YouTube 開啟</a>`;
- $('#vs').onclick=e=>{const r=e.target.closest('[data-re]');if(r)play(x,j,r.dataset.re==='1');if(e.target.closest('[data-ot]'))play(x,(j+1)%x.v.length)};
+ ${quiz?`<p ${Z('這一題要找的答案','#dbe6f5','say')}>${esc(x.wq.q)}</p>${x.wq.o.map(o=>`<p class="say op3">${esc(o)}</p>`).join('')}`:`<p ${Z('這一段在說什麼','#dbe6f5','say')}>${M(v.say,x)}${v.cav?`<span class="cav">提醒：${M(v.cav,x)}</span>`:''}</p>`}
+ <button class="btn s" data-re="0">重播這一段</button>${quiz?`<button class="btn n s" data-x2>看完了，回去作答</button>`:`<button class="btn l s" data-re="1">從這裡看完整支</button>`}${!quiz&&x.v.length>1?`<button class="btn l s" data-ot="1">換另一支影片</button>`:''}<a href="${yt(v)}" target="_blank" rel="noopener">在 YouTube 開啟</a>`;
+ $('#vs').onclick=e=>{const r=e.target.closest('[data-re]');if(r)play(x,j,r.dataset.re==='1',quiz);if(e.target.closest('[data-x2]'))$('#vd').close();if(e.target.closest('[data-ot]'))play(x,(j+1)%x.v.length)};
  if(!$('#vd').open)$('#vd').showModal()}
 /* 影片放大縮小：只改版面，不重新載入影片 */
 let vz=1;const vmax=()=>innerWidth<=1000&&innerHeight>innerWidth?1:3;
@@ -284,7 +286,7 @@ $('#main').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)
 document.addEventListener('click',e=>{const z=e.target.closest('.z');if(z)zoom(z)});
 
 /* ---------- 遊戲 ---------- */
-const GM={tf:['真的假的？','看一句健康說法，全班舉手表決真或假，再揭曉。','#c8432f','#96301f'],pick:['三選一','從三個做法選出最好的一個，適合搶答。','#2f4672','#1e2f50'],watch:['看片找答案','先看題目，播一小段專家說明，再回來作答。','#8a5c9c','#643f74'],team:['分組搶答板','七大類、分數越高越靠後，各組輪流選題搶分。','#a8691a','#78480d']};
+const GM={tf:['真的假的？','兩種說法都像真的，全班先舉手表決，再看研究怎麼說。','#c8432f','#96301f'],pick:['三選一','生活情境題，三個做法都有人在做，選出最好的一個。','#2f4672','#1e2f50'],watch:['看片找答案','答案藏在影片裡。先看題目，播專家片段，再回來作答。','#8a5c9c','#643f74'],team:['分組搶答板','七大類、分數越高越靠後，各組輪流選題搶分。','#a8691a','#78480d']};
 $('#games').innerHTML=Object.entries(GM).map(([k,g])=>`<button class="g" data-g="${k}" style="--c:${g[2]};--d:${g[3]}"><b>${g[0]}</b><span>${g[1]}</span><i>開始</i></button>`).join('');
 const TC=['#c8432f','#2f4672','#8a5c9c','#8a5a12'],TN=['紅組','藍組','紫組','黃組'];
 let G=null;
@@ -306,21 +308,21 @@ function board(){G.x=null;G.pt=10;top_();const left=G.board.flat().length-Object
  const small=innerWidth<=640,h=c=>`<div class="h" style="--w:${LOOK[D.cats[c]][1]}">${esc(D.cats[c])}</div>`,b=(c,r)=>G.board[c][r]?`<button data-b="${c}-${r}" ${G.done[c+'-'+r]?'disabled':''} aria-label="${esc(D.cats[c])} ${(r+1)*10} 分">${(r+1)*10}</button>`:'<span></span>';
  $('#gm').innerHTML=`<div class="board">${small?D.cats.map((_,c)=>h(c)+[0,1,2,3].map(r=>b(c,r)).join('')).join(''):D.cats.map((_,c)=>h(c)).join('')+[0,1,2,3].map(r=>D.cats.map((_,c)=>b(c,r)).join('')).join('')}</div>`;
  $$('[data-b]').forEach(t=>t.onclick=()=>{const [c,r]=t.dataset.b.split('-').map(Number);G.done[c+'-'+r]=1;G.pt=(r+1)*10;ask(G.board[c][r],r%2===0?'tf':'pick')})}
-function ask(x,type){type=type||(G.k==='tf'?'tf':'pick');G.x=x;G.ans=false;top_();
+function ask(x,type){type=type||(G.k==='team'?'pick':G.k);G.x=x;G.ans=false;top_();
  let stem,opts;
  if(type==='tf'){const t=G.k==='team'?Math.random()<.5:G.true_[G.i];stem=t?x.tf:x.fs;opts=[['真的',t],['假的',!t]]}
- else{stem=x.q.q;opts=shuf(x.q.o.map((o,i)=>[o,i===x.q.a]))}
+ else{const q=type==='watch'?x.wq:x.q;stem=q.q;opts=shuf(q.o.map((o,i)=>[o,i===q.a]))}
  G.stem=stem;G.type=type;
  $('#gm').innerHTML=`<div class="qa"><div class="pic"><img id="gp" src="img/ask.webp" alt=""></div><div class="rt"><div class="bub puff"><p ${Z(type==='tf'?'這句話是真的還是假的？':'題目','#fff8ec','t')}>${esc(stem)}</p></div>
  ${G.k==='watch'?`<button class="btn" id="gw">先看專家說（${x.v[0].e-x.v[0].s} 秒）</button>`:''}
  <div class="ans ${type==='tf'?'two':'op'}">${opts.map((o,i)=>`<button class="btn ${type==='tf'?(i?'':'n'):'l'}" data-k="${i}">${type==='tf'?'':`<em>${i+1}</em>`}${esc(o[0])}</button>`).join('')}</div></div></div>`;
- $('#gm').scrollTop=0;fill();if($('#gw'))$('#gw').onclick=()=>play(x,0);
+ $('#gm').scrollTop=0;fill();if($('#gw'))$('#gw').onclick=()=>play(x,0,false,true);
  $$('[data-k]').forEach(b=>b.onclick=()=>reveal(x,opts,+b.dataset.k))}
 function reveal(x,opts,k){if(G.ans)return;G.ans=true;const ok=opts[k][1],right=opts.find(o=>o[1])[0];ok?G.hit++:G.miss.push(x);const v=x.v[0];
  new Image().src='img/ask.webp';
  $('#gm').innerHTML=`<div class="qa rv"><div class="pic"><img src="img/${ok?'right':'wrong'}.webp" alt=""></div><div class="rt"><p class="ver ${ok?'g1':''}">${ok?'答對了！':'再想想，'}答案是「${esc(right)}」</p>
- <div class="rg"><p ${Z('剛才的題目','#fff8ec','exp b'+(G.type==='pick'?'':' w'))}><span class="lab">剛才的題目</span>${esc(G.stem)}</p>
- ${G.type==='pick'?`<p ${Z('為什麼','#fff8ec','exp b')}><span class="lab">為什麼</span>${M(x.q.why,x)}</p>`:''}
+ <div class="rg"><p ${Z('剛才的題目','#fff8ec','exp b')}><span class="lab">剛才的題目</span>${esc(G.stem)}</p>
+ ${G.type==='watch'?`<p ${Z('影片怎麼說','#fff8ec','exp b')}><span class="lab">影片怎麼說</span>${M(v.say,x)}${v.cav?`<span class="cav">提醒：${M(v.cav,x)}</span>`:''}</p>`:`<p ${Z('為什麼','#fff8ec','exp b')}><span class="lab">為什麼</span>${M(G.type==='tf'?x.tw:x.q.why,x)}</p>`}
  <p ${Z('常見說法「'+x.myth+'」哪裡說錯了','#fbe3d2','exp e')}><span class="lab">「${esc(x.myth)}」哪裡說錯了</span>${M(x.err,x)}</p>
  <p ${Z('正確觀念','#dbe6f5','exp a')}><span class="lab">正確觀念</span>${M(x.truth,x)}</p>
  <p ${Z(DK[x.dk][0],DK[x.dk][1],'exp d'+DK[x.dk][2]+(x.refs[0]?'':' w'))}><span class="lab">${DK[x.dk][0]}</span>${M(x.deb,x)}</p>
