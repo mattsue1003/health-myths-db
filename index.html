@@ -67,6 +67,18 @@ input[type=search]{flex:1 1 230px;font:inherit;font-size:18px;min-height:50px;pa
 .lab{display:block;font:700 14px/1.5 "Noto Sans TC",sans-serif}
 .myth .lab{color:#a3301f}.fact .lab{color:var(--navy)}
 .fact{margin:0;padding:12px 16px;background:#dbe6f5;font-size:17.5px;line-height:1.65;box-shadow:inset 0 -4px 7px #2f46721c}
+.vdt{float:right;margin-left:8px;padding:1px 11px;border-radius:10px;background:#a3301f;color:#fff}.vdt.h{background:#8a5a12}.vdt.d{background:#643f74}
+.errb{margin:0;padding:12px 16px;background:#fbe3d2;font-size:17.5px;line-height:1.65;box-shadow:inset 0 -4px 7px #a0502c1c}.errb .lab{color:#a3301f}
+.debb{margin:0;padding:12px 16px;background:#e9def0;font-size:17.5px;line-height:1.65;box-shadow:inset 0 -4px 7px #5a34701c}.debb .lab{color:#5a3470}
+.debb.t{background:#f6e6b4;box-shadow:inset 0 -4px 7px #7a5a061c}.debb.t .lab{color:#6b4a05}
+mark{background:linear-gradient(#0000 52%,#ffcf3f 52%,#ffcf3f 94%,#0000 94%);color:inherit;font-weight:700;padding:0 1px}
+.debb.t mark,.exp.d.t mark,.zb.y mark{background:linear-gradient(#0000 52%,#f7a94a 52%,#f7a94a 94%,#0000 94%)}
+.tk{cursor:help;color:#1f4fa3;border-bottom:.12em dotted #1f4fa3;border-radius:4px}.tk:hover,.tk:focus-visible{background:#1f4fa3;color:#fff;outline:0}
+.hint{margin:0 auto 18px;font-size:17px}.hint .tk{cursor:inherit}
+.gls{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;padding:8px 0}.gls button{min-height:48px;padding:8px 12px;border-radius:14px;background:#dbe6f5;color:var(--ink);font:400 18px/1.3 "Huninn",sans-serif;box-shadow:inset 0 -4px 7px #2f46721c}
+#term{width:min(1100px,94vw);margin:auto}.tb{padding:clamp(20px,4vh,44px) clamp(20px,4vw,56px);border-radius:36px;background:#fff8ec;box-shadow:inset 0 5px 4px #fffc,inset 0 -12px 20px #8a5a2a30;display:grid;gap:clamp(12px,2.4vh,24px);max-height:92dvh;overflow:auto}
+.tb h3{margin:0;font:400 clamp(32px,5vw,64px)/1.2 "Huninn",sans-serif;color:#1f4fa3}.tb p{margin:0;font:400 clamp(24px,3.4vw,44px)/1.5 "Huninn","Noto Sans TC",sans-serif;text-wrap:pretty}.tb .btn{justify-self:start}
+.zt .cav{display:inline;font-size:.86em;color:#7a4a06}.zt small{font-size:.62em}
 .vid{display:grid;grid-template-columns:128px 1fr;gap:12px;text-align:left;width:100%;padding:8px;border-radius:18px;align-items:center}
 .vid:hover{background:#f3e4c9}
 .th{aspect-ratio:16/9;border-radius:12px;background:#ddd center/cover;box-shadow:0 3px 7px #0003;position:relative}
@@ -107,6 +119,12 @@ dialog::backdrop{background:#27304ae0}
 .pl div{padding:20px;display:grid;gap:14px;justify-items:center;font-size:20px}
 .vs{padding:20px;display:grid;gap:12px}
 .vs .say{font-size:20px;padding:12px 16px;background:#dbe6f5}
+.vz{display:flex;gap:8px;flex:none}.vz .btn{white-space:nowrap}.vz .btn:disabled{opacity:.45;cursor:default}
+#vd[data-z="0"] .vm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#vd[data-z="2"] .vbox{max-width:none}#vd[data-z="2"] .vm{grid-template-columns:1fr;justify-items:center}
+#vd[data-z="2"] .pl{width:min(100%,calc((100dvh - 112px)*16/9));max-height:none}#vd[data-z="2"] .vs{width:min(100%,1100px)}
+#vd[data-z="3"]{overflow:hidden}#vd[data-z="3"] .pl{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;border-radius:0;box-shadow:none;background:#000}
+#vd[data-z="3"] .pl iframe{height:calc(100dvh - 68px);align-self:end}#vd[data-z="3"] .vh{position:fixed;z-index:2;top:8px;left:14px;right:14px}#vd[data-z="3"] .vh h3{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vd[data-z="3"] .vs{display:none}
 /* 遊戲畫面 */
 #game{position:fixed;inset:0;z-index:20;display:none;background:var(--bg);flex-direction:column}
 #game.on{display:flex}
@@ -134,6 +152,8 @@ dialog::backdrop{background:#27304ae0}
 .ver.g1{color:var(--navy)}
 .rt{--f:1}.exp{padding:.55em .8em;font-size:calc(var(--f)*24px);line-height:1.45;margin:0;box-shadow:inset 0 -4px 8px #8a5a2a1f,0 4px 0 #d9c09a}
 .exp.a{background:#dbe6f5}.exp.b{background:#fff8ec;font-size:calc(var(--f)*19px)}.exp small{font-size:.8em}
+.exp.e{background:#fbe3d2}.exp.d{background:#e9def0}.exp.d.t{background:#f6e6b4}.exp .lab{font-size:.78em}
+.qa.rv{grid-template-columns:minmax(0,.42fr) minmax(0,1.6fr)}.rg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rg .exp{font-size:calc(var(--f)*21px)}.rg .w{grid-column:1/-1}
 .gn{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
 .set{max-width:1000px;margin:auto;width:100%;padding:28px clamp(18px,3vw,44px);display:grid;gap:18px}
 .set h2{margin:0;font-size:clamp(32px,4.4vw,56px);color:var(--red);line-height:1.2}
@@ -145,8 +165,8 @@ dialog::backdrop{background:#27304ae0}
 .board button:disabled{background:var(--edge);color:#a68e68;box-shadow:inset 0 5px 9px #8a5a2a3d}
 .end{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;flex:1}
 .end ul{padding-left:1.1em;margin:0;font-size:19px}.end li{margin-bottom:8px}
-@media(max-width:1000px){.games{grid-template-columns:1fr 1fr}.vm{grid-template-columns:1fr}.qa,.end{grid-template-columns:1fr}.qa{grid-template-rows:auto 1fr}.pic{aspect-ratio:16/9;min-height:0;max-height:34vh;width:100%}}
-@media(max-width:640px){.stage img{min-height:0;max-height:none}.hero h1{font-size:clamp(30px,9vw,44px)}#gf{display:none}.gt .r{font-size:19px}.games{grid-template-columns:1fr;gap:16px}.wrap{padding:0 14px}.cathd{grid-template-columns:1fr;gap:0}.cathd img{height:auto;aspect-ratio:16/9;-webkit-mask:none;mask:none;order:-1}.cat{padding:0 12px 20px}.cathd{margin:0 -12px 14px}.vid{grid-template-columns:104px 1fr}.gt{padding:8px 12px}.gm{padding:4px 12px 14px}.board{grid-template-columns:1fr 1fr 1fr 1fr;grid-auto-rows:auto;min-height:0;gap:9px}.board .h{grid-column:1/-1;padding:8px}.board button{min-height:58px}.hero{padding-top:14px}.stage{border-radius:24px}}
+@media(max-width:1000px){.games{grid-template-columns:1fr 1fr}.vm{grid-template-columns:1fr}.qa,.qa.rv,.end{grid-template-columns:1fr}#vd[data-z="0"] .vm{grid-template-columns:1fr;justify-items:center}#vd[data-z="0"] .pl{width:62%}.qa{grid-template-rows:auto 1fr}.pic{aspect-ratio:16/9;min-height:0;max-height:34vh;width:100%}}
+@media(max-width:640px){.rg{grid-template-columns:1fr}.vh{flex-wrap:wrap}.vh h3{flex:1 0 100%}#vd[data-z="3"] .vh h3{display:none}.stage img{min-height:0;max-height:none}.hero h1{font-size:clamp(30px,9vw,44px)}#gf{display:none}.gt .r{font-size:19px}.games{grid-template-columns:1fr;gap:16px}.wrap{padding:0 14px}.cathd{grid-template-columns:1fr;gap:0}.cathd img{height:auto;aspect-ratio:16/9;-webkit-mask:none;mask:none;order:-1}.cat{padding:0 12px 20px}.cathd{margin:0 -12px 14px}.vid{grid-template-columns:104px 1fr}.gt{padding:8px 12px}.gm{padding:4px 12px 14px}.board{grid-template-columns:1fr 1fr 1fr 1fr;grid-auto-rows:auto;min-height:0;gap:9px}.board .h{grid-column:1/-1;padding:8px}.board button{min-height:58px}.hero{padding-top:14px}.stage{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -168,6 +188,7 @@ dialog::backdrop{background:#27304ae0}
 <section class="sec" id="lib">
  <div class="wrap hd"><h2>影片庫</h2><p class="sub">點任何一塊文字都能放大給全班看；點影片就從關鍵那一句開始播，講完重點自動停。</p></div>
  <div class="bar"><div class="wrap"><input type="search" id="q" placeholder="搜尋：膝蓋、血壓、雞蛋⋯" aria-label="搜尋迷思"><button class="btn l s" id="mode" aria-pressed="false">先藏答案</button><div class="chips" id="chips"></div></div></div>
+ <p class="wrap hint"><mark>黃色標記</mark>是重點；<span class="tk">藍色虛線</span>的名詞可以點開看白話解釋；點方塊其他地方，整塊會放大。</p>
  <main class="wrap" id="main"></main>
 </section>
 <section class="wrap" id="pend"></section>
@@ -175,8 +196,9 @@ dialog::backdrop{background:#27304ae0}
 </div>
 
 <div id="game" role="dialog" aria-modal="true" aria-label="課堂遊戲"><div class="gt" id="gt"></div><div class="gm" id="gm"></div></div>
-<dialog id="vd"><div class="vbox"><div class="vh"><h3 id="vt"></h3><button class="btn l s" data-x="vd">關閉影片</button></div><div class="vm"><div class="pl" id="pl"></div><div class="vs puff" id="vs"></div></div></div></dialog>
+<dialog id="vd"><div class="vbox"><div class="vh"><h3 id="vt"></h3><div class="vz"><button class="btn l s" id="vzo">－ 縮小</button><button class="btn l s" id="vzi">＋ 放大</button></div><button class="btn l s" data-x="vd">關閉影片</button></div><div class="vm"><div class="pl" id="pl"></div><div class="vs puff" id="vs"></div></div></div></dialog>
 <dialog id="zoom"><div class="zb" id="zb"><div class="zl" id="zl"></div><div class="zt" id="zt"><p id="zp"></p></div></div><div class="zn"><button class="btn l s" id="zprev">上一塊</button><button class="btn s" data-x="zoom">關閉放大</button><button class="btn l s" id="znext">下一塊</button></div></dialog>
+<dialog id="term" aria-labelledby="tn"><div class="tb"><h3 id="tn"></h3><p id="td"></p><button class="btn" data-x="term">知道了</button></div></dialog>
 
 <script src="data.js"></script>
 <script>
@@ -191,12 +213,24 @@ const nv=D.items.reduce((a,x)=>a+x.v.length,0),nr=D.items.reduce((a,x)=>a+x.refs
 $('#lead').textContent=`先猜真假，再聽專家講重點。${D.items.length} 則迷思、${nv} 段關鍵影片、${nr} 筆出處。`;
 $('#upd').textContent='更新日期 '+D.updated;
 
+/* ---------- 重點標記與名詞解釋 ---------- */
+const TERM=D.terms.flatMap(([w,d])=>w.map(n=>[n,d])).sort((a,b)=>b[0].length-a[0].length),TD=Object.fromEntries(TERM);
+function M(t,x){t=String(t??'');const n=t.length,hl=new Uint8Array(n),tm=new Int32Array(n).fill(-1),seen=new Set;
+ for(const h of x.hl){const i=t.indexOf(h);if(i>=0)hl.fill(1,i,i+h.length)}
+ TERM.forEach(([w,d],k)=>{let i=-1;while((i=t.indexOf(w,i+1))>=0){if(tm.subarray(i,i+w.length).some(v=>v>=0))continue;const dup=seen.has(d);seen.add(d);tm.fill(dup?1e6+k:k,i,i+w.length);if(!dup)continue}});
+ let o='',i=0;while(i<n){const k=tm[i]<1e6?tm[i]:-1;let j=i,b='';while(j<n&&(tm[j]<1e6?tm[j]:-1)===k){let e=j;while(e<n&&hl[e]===hl[j]&&(tm[e]<1e6?tm[e]:-1)===k)e++;const p=esc(t.slice(j,e));b+=hl[j]?`<mark>${p}</mark>`:p;j=e}
+  o+=k>=0?`<span class="tk" role="button" tabindex="0" data-t="${esc(TERM[k][0])}" title="點開看解釋">${b}</span>`:b;i=j}return o}
+function term(w){$('#tn').textContent=w;$('#td').textContent=TD[w];if(!$('#term').open)$('#term').showModal()}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-t]');if(k){e.stopImmediatePropagation();e.preventDefault();term(k.dataset.t)}},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('span[data-t]')){e.stopImmediatePropagation();e.preventDefault();term(e.target.dataset.t)}},true);
+$('#term').addEventListener('click',e=>{if(e.target.id==='term')$('#term').close()});
+
 /* ---------- 放大 ---------- */
 let zs=[],zi=0;
 const Z=(label,color,cls='')=>`class="z ${cls}" tabindex="0" role="button" data-z="${esc(label)}" data-zc="${color}"`;
 function fit(){const box=$('#zt'),p=$('#zp');let lo=16,hi=Math.min(innerHeight*.34,innerWidth*.16);for(let k=0;k<13;k++){const m=(lo+hi)/2;p.style.fontSize=m+'px';(p.scrollHeight<=box.clientHeight&&p.scrollWidth<=box.clientWidth)?lo=m:hi=m}p.style.fontSize=lo+'px'}
-const ztext=el=>{const c=el.cloneNode(true);c.querySelectorAll('.lab,.nz').forEach(n=>n.remove());c.querySelectorAll('.cav,small').forEach(n=>n.prepend('\n'));return c.innerText?.trim()||c.textContent.trim()};
-function zshow(){const el=zs[zi];$('#zl').textContent=el.dataset.z;$('#zb').style.background=el.dataset.zc;$('#zp').textContent=ztext(el);$('#zprev').disabled=$('#znext').disabled=zs.length<2;fit();document.fonts?.ready.then(fit)}
+const zhtml=el=>{const c=el.cloneNode(true);c.querySelectorAll('.lab,.nz').forEach(n=>n.remove());c.querySelectorAll('.cav,small').forEach(n=>{n.removeAttribute('style');n.before('\n')});return c.innerHTML.trim()};
+function zshow(){const el=zs[zi];$('#zl').textContent=el.dataset.z;$('#zb').style.background=el.dataset.zc;$('#zb').classList.toggle('y',el.dataset.zc==='#f6e6b4');$('#zp').innerHTML=zhtml(el);$('#zprev').disabled=$('#znext').disabled=zs.length<2;fit();document.fonts?.ready.then(fit)}
 function zoom(el){const scope=el.closest('.card,.vs,#gm')||document;zs=[...scope.querySelectorAll('.z')].filter(e=>e.offsetParent);zi=Math.max(0,zs.indexOf(el));$('#zoom').showModal();zshow()}
 const zgo=d=>{zi=(zi+d+zs.length)%zs.length;zshow()};
 $('#zprev').onclick=()=>zgo(-1);$('#znext').onclick=()=>zgo(1);
@@ -215,26 +249,33 @@ const yt=v=>`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}&t=${v.s
 function play(x,j,full){const v=x.v[j];$('#vt').textContent=x.myth;
  $('#pl').innerHTML=EMBED?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?start=${v.s}${full?'':'&end='+v.e}&autoplay=1&rel=0&cc_load_policy=1&hl=zh-TW" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.t)}"></iframe>`:`<div>這個預覽環境不能內嵌 YouTube<a class="btn" href="${yt(v)}" target="_blank" rel="noopener">到 YouTube 從 ${mm(v.s)} 看到 ${mm(v.e)}</a></div>`;
  $('#vs').innerHTML=`<span class="seg">關鍵片段 ${mm(v.s)}–${mm(v.e)}（${v.e-v.s} 秒）</span><span class="who">${v.tag?`<span class="tag">${esc(v.tag)}</span> `:''}${esc(v.who)}</span>
- <p ${Z('這一段在說什麼','#dbe6f5','say')}>${esc(v.say)}${v.cav?`<span class="cav">提醒：${esc(v.cav)}</span>`:''}</p>
+ <p ${Z('這一段在說什麼','#dbe6f5','say')}>${M(v.say,x)}${v.cav?`<span class="cav">提醒：${M(v.cav,x)}</span>`:''}</p>
  <button class="btn s" data-re="0">重播這一段</button><button class="btn l s" data-re="1">從這裡看完整支</button>${x.v.length>1?`<button class="btn l s" data-ot="1">換另一支影片</button>`:''}<a href="${yt(v)}" target="_blank" rel="noopener">在 YouTube 開啟</a>`;
  $('#vs').onclick=e=>{const r=e.target.closest('[data-re]');if(r)play(x,j,r.dataset.re==='1');if(e.target.closest('[data-ot]'))play(x,(j+1)%x.v.length)};
  if(!$('#vd').open)$('#vd').showModal()}
+/* 影片放大縮小：只改版面，不重新載入影片 */
+let vz=1;const vmax=()=>innerWidth<=1000&&innerHeight>innerWidth?1:3;
+function vsize(d=0){vz=Math.max(0,Math.min(vmax(),vz+d));$('#vd').dataset.z=vz;$('#vzo').disabled=vz===0;$('#vzi').disabled=vz>=vmax();if(d)$('#vd').scrollTop=0}
+$('#vzo').onclick=()=>vsize(-1);$('#vzi').onclick=()=>vsize(1);addEventListener('resize',()=>vsize());vsize();
 $('#vd').addEventListener('close',()=>$('#pl').innerHTML='');
 $$('[data-x]').forEach(b=>b.onclick=()=>$('#'+b.dataset.x).close());
 
 /* ---------- 影片庫 ---------- */
-const refs=x=>x.refs.map(r=>`<div ${Z('研究出處｜'+r.type,'#f6ead4','rf')}>${esc(r.find)}<small>${esc(r.type)}｜${esc(r.org)}${r.year?`，${esc(r.year)}`:''}<br>${esc(r.title)}</small></div><a class="rl" href="${esc(r.url)}" target="_blank" rel="noopener">${r.pmid?'看 PubMed 原文摘要（'+esc(r.pmid)+'）':'看原始頁面'}</a>`).join('');
+const refs=x=>x.refs.map(r=>`<div ${Z('研究出處｜'+r.type,'#f6ead4','rf')}>${M(r.find,x)}<small>${esc(r.type)}｜${esc(r.org)}${r.year?`，${esc(r.year)}`:''}<br>${esc(r.title)}</small></div><a class="rl" href="${esc(r.url)}" target="_blank" rel="noopener">${r.pmid?'看 PubMed 原文摘要（'+esc(r.pmid)+'）':'看原始頁面'}</a>`).join('');
 let cat='全部',hide=false;
 $('#chips').innerHTML=['全部',...D.cats].map(c=>`<button class="btn l s" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+const VD={錯:['說錯了',''],半:['說對一半','h'],議:['仍有爭議','d']},DK={議:['有爭議的地方','#e9def0',''],調:['說法要調整的地方','#f6e6b4',' t']};
 const card=x=>`<article class="card puff" data-i="${x.id}">
- <p ${Z('常見說法','#f9d9d5','myth')}><span class="lab">${hide?'這個說法對嗎？':'迷思'}</span>${esc(x.myth)}</p>
+ <p ${Z('常見說法','#f9d9d5','myth')}><span class="lab">${hide?'這個說法對嗎？':'迷思'}${hide?'':`<span class="vdt ${VD[x.vd][1]}">${VD[x.vd][0]}</span>`}</span>${esc(x.myth)}</p>
  ${hide?'<button class="btn s" data-show>揭曉答案</button>':''}
  <div class="rest" ${hide?'hidden':''} style="${hide?'':'display:contents'}">
- <p ${Z('正確觀念','#dbe6f5','fact')}><span class="lab">正確觀念</span>${esc(x.truth)}</p>
- ${x.v.map((v,j)=>`<div><button class="vid" data-j="${j}"><span class="th" style="background-image:url('thumbs/${esc(v.id)}.jpg')"></span><span><span class="seg">${mm(v.s)}–${mm(v.e)}</span><span class="who">${v.tag?`<span class="tag">${esc(v.tag)}</span> `:''}${esc(v.who)}</span></span></button><p ${Z('這一段在說什麼','#fff8ec','say')}>${esc(v.say)}${v.cav?`<span class="cav">提醒：${esc(v.cav)}</span>`:''}</p></div>`).join('')}
+ <p ${Z('哪裡說錯了','#fbe3d2','errb')}><span class="lab">哪裡說錯了</span>${M(x.err,x)}</p>
+ <p ${Z('正確觀念','#dbe6f5','fact')}><span class="lab">正確觀念</span>${M(x.truth,x)}</p>
+ <p ${Z(DK[x.dk][0],DK[x.dk][1],'debb'+DK[x.dk][2])}><span class="lab">${DK[x.dk][0]}</span>${M(x.deb,x)}</p>
+ ${x.v.map((v,j)=>`<div><button class="vid" data-j="${j}"><span class="th" style="background-image:url('thumbs/${esc(v.id)}.jpg')"></span><span><span class="seg">${mm(v.s)}–${mm(v.e)}</span><span class="who">${v.tag?`<span class="tag">${esc(v.tag)}</span> `:''}${esc(v.who)}</span></span></button><p ${Z('這一段在說什麼','#fff8ec','say')}>${M(v.say,x)}${v.cav?`<span class="cav">提醒：${M(v.cav,x)}</span>`:''}</p></div>`).join('')}
  <details class="ref"><summary>研究出處 ${x.refs.length} 筆</summary>${refs(x)}</details></div></article>`;
 function render(){const q=$('#q').value.trim().toLowerCase();
- const L=D.items.filter(x=>(cat==='全部'||x.cat===cat)&&(!q||JSON.stringify([x.myth,x.truth,x.cat,x.v.map(v=>[v.t,v.who,v.say])]).toLowerCase().includes(q)));
+ const L=D.items.filter(x=>(cat==='全部'||x.cat===cat)&&(!q||JSON.stringify([x.myth,x.truth,x.err,x.deb,x.cat,x.v.map(v=>[v.t,v.who,v.say])]).toLowerCase().includes(q)));
  $('#main').innerHTML=D.cats.map(c=>[c,L.filter(x=>x.cat===c)]).filter(g=>g[1].length).map(([c,l])=>`<section class="cat" style="--w:${LOOK[c][1]}"><div class="cathd"><div><h2>${esc(c)}</h2><p>${l.length} 則</p></div><img src="img/${LOOK[c][0]}.webp" alt="" loading="lazy"></div><div class="grid">${l.map(card).join('')}</div></section>`).join('')||'<p class="empty">找不到符合的迷思，換個關鍵字試試。</p>'}
 $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$$('#chips [data-c]').forEach(c=>c.setAttribute('aria-pressed',c===b));render();$('#main').scrollIntoView()};
 $('#q').oninput=render;
@@ -277,11 +318,13 @@ function ask(x,type){type=type||(G.k==='tf'?'tf':'pick');G.x=x;G.ans=false;top_(
  $$('[data-k]').forEach(b=>b.onclick=()=>reveal(x,opts,+b.dataset.k))}
 function reveal(x,opts,k){if(G.ans)return;G.ans=true;const ok=opts[k][1],right=opts.find(o=>o[1])[0];ok?G.hit++:G.miss.push(x);const v=x.v[0];
  new Image().src='img/ask.webp';
- $('#gm').innerHTML=`<div class="qa"><div class="pic"><img src="img/${ok?'right':'wrong'}.webp" alt=""></div><div class="rt"><p class="ver ${ok?'g1':''}">${ok?'答對了！':'再想想，'}答案是「${esc(right)}」</p>
- <p ${Z('剛才的題目','#fff8ec','exp b')}>${esc(G.stem)}</p>
- ${G.type==='pick'?`<p ${Z('為什麼','#dbe6f5','exp a')}>${esc(x.q.why)}</p>`:''}
- <p ${Z('正確觀念','#dbe6f5',G.type==='pick'?'exp b':'exp a')}>${esc(x.truth)}</p>
- ${x.refs[0]?`<p ${Z('研究出處｜'+x.refs[0].type,'#f6ead4','exp b')}><strong>研究怎麼說　</strong>${esc(x.refs[0].find)}<small style="display:block">${esc(x.refs[0].org)}${x.refs[0].year?'，'+esc(x.refs[0].year):''}</small></p>`:''}
+ $('#gm').innerHTML=`<div class="qa rv"><div class="pic"><img src="img/${ok?'right':'wrong'}.webp" alt=""></div><div class="rt"><p class="ver ${ok?'g1':''}">${ok?'答對了！':'再想想，'}答案是「${esc(right)}」</p>
+ <div class="rg"><p ${Z('剛才的題目','#fff8ec','exp b'+(G.type==='pick'?'':' w'))}><span class="lab">剛才的題目</span>${esc(G.stem)}</p>
+ ${G.type==='pick'?`<p ${Z('為什麼','#fff8ec','exp b')}><span class="lab">為什麼</span>${M(x.q.why,x)}</p>`:''}
+ <p ${Z('常見說法「'+x.myth+'」哪裡說錯了','#fbe3d2','exp e')}><span class="lab">「${esc(x.myth)}」哪裡說錯了</span>${M(x.err,x)}</p>
+ <p ${Z('正確觀念','#dbe6f5','exp a')}><span class="lab">正確觀念</span>${M(x.truth,x)}</p>
+ <p ${Z(DK[x.dk][0],DK[x.dk][1],'exp d'+DK[x.dk][2]+(x.refs[0]?'':' w'))}><span class="lab">${DK[x.dk][0]}</span>${M(x.deb,x)}</p>
+ ${x.refs[0]?`<p ${Z('研究怎麼說｜'+x.refs[0].type,'#f6ead4','exp b')}><span class="lab">研究怎麼說</span>${M(x.refs[0].find,x)}<small style="display:block">${esc(x.refs[0].org)}${x.refs[0].year?'，'+esc(x.refs[0].year):''}</small></p>`:''}</div>
  <div class="gn"><button class="btn n" id="gv">看專家說（${mm(v.s)}–${mm(v.e)}）</button><button class="btn" id="gx">${G.k==='team'?'回到選題板':G.i+1<G.list.length?'下一題':'看成績'}</button></div></div></div>`;
  $('#gm').scrollTop=0;fill();$('#gv').onclick=()=>play(x,0);$('#gx').onclick=next;$('#gx').focus({preventScroll:true})}
 function next(){if(G.k==='team')return board();G.i++;G.i<G.list.length?ask(G.list[G.i]):end()}
@@ -290,15 +333,18 @@ function end(){G.x=null;const mx=Math.max(...G.score.slice(0,G.teams)),win=G.tea
  $('#gm').innerHTML=`<div class="end"><div class="pic"><img src="img/right.webp" alt=""></div><div class="set puff" style="align-content:center"><h2>${G.teams&&mx>0?(win.length>1?win.join('、')+' 平手！':win[0]+' 獲勝！'):'完成了！'}</h2><p>全班答對 ${G.hit}／${tot} 題</p>${G.miss.length?`<p><b>可以再聊聊的迷思</b></p><ul>${G.miss.slice(0,6).map(x=>`<li>${esc(x.myth)}</li>`).join('')}</ul>`:''}<div class="row"><button class="btn" id="ga">再玩一次</button><button class="btn l" id="gb">回首頁</button></div></div></div>`;
  $('#ga').onclick=()=>setup(G.k);$('#gb').onclick=quit}
 addEventListener('keydown',e=>{
+ if($('#term').open)return;
  if($('#zoom').open){if(e.key==='ArrowRight')zgo(1);if(e.key==='ArrowLeft')zgo(-1);return}
- if($('#vd').open||e.target.matches('input'))return;
+ if($('#vd').open){if(e.key==='+'||e.key==='=')vsize(1);if(e.key==='-')vsize(-1);return}
+ if(e.target.matches('input'))return;
  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.z')){e.preventDefault();return zoom(e.target)}
  if(!G)return;
  if(e.key==='Escape')return quit();
  if(G.x&&!G.ans&&/^[1-3]$/.test(e.key))$(`[data-k="${e.key-1}"]`)?.click();
  else if(G.x&&G.ans&&e.key==='ArrowRight')next()});
-addEventListener('claude:export',e=>e.detail.setRows('#main',D.items.flatMap(x=>x.v.map(v=>({類別:x.cat,迷思:x.myth,正確觀念:x.truth,講者:v.who,起:mm(v.s),迄:mm(v.e),重點:v.say,影片:yt(v),出處:x.refs.map(r=>r.url).join(' ')})))));
-if(D.pending?.length)$('#pend').innerHTML=`<details class="pend puff"><summary>查核與找片中的迷思（${D.pending.length} 則）</summary><p>這些還沒有同時找到合格影片與研究出處，先不放正確觀念，也不會出現在遊戲裡。</p><ul>${D.pending.map(x=>`<li>${esc(x.myth)}</li>`).join('')}</ul></details>`;
+addEventListener('claude:export',e=>e.detail.setRows('#main',D.items.flatMap(x=>x.v.map(v=>({類別:x.cat,迷思:x.myth,判定:VD[x.vd][0],哪裡說錯了:x.err,正確觀念:x.truth,[`爭議或調整`]:DK[x.dk][0]+'：'+x.deb,講者:v.who,起:mm(v.s),迄:mm(v.e),重點:v.say,影片:yt(v),出處:x.refs.map(r=>r.url).join(' ')})))));
+$('#pend').innerHTML=`<details class="pend puff"><summary>名詞小辭典（${D.terms.length} 個）</summary><div class="gls">${D.terms.map(([w])=>`<button data-t="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div></details>`;
+if(D.pending?.length)$('#pend').innerHTML+=`<details class="pend puff"><summary>查核與找片中的迷思（${D.pending.length} 則）</summary><p>這些還沒有同時找到合格影片與研究出處，先不放正確觀念，也不會出現在遊戲裡。</p><ul>${D.pending.map(x=>`<li>${esc(x.myth)}</li>`).join('')}</ul></details>`;
 render();
 }
 </script>
